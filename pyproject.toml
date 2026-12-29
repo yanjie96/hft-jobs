@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hft-jobs"
+version = "0.1.0"
+description = "Poll HFT firms' job boards and alert on new NYC Python+SQL data roles"
+requires-python = ">=3.11"
+dependencies = ["requests>=2.31"]
+
+[project.scripts]
+hft-jobs = "hft_jobs.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
