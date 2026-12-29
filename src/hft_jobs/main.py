@@ -1,10 +1,10 @@
-"""PR 1: fetch one firm's Greenhouse board and print a summary.
+"""Fetch one firm's board, filter to Data Engineer roles in NYC, print.
 
-No filtering, state, or alerts yet — those come in later, separate PRs.
-Polling cadence decision: every 5 minutes (scheduling is a later PR;
-for now you run this by hand).
+State/diff (only *new* roles), email alerts, and 5-minute scheduling
+come in later PRs.
 """
 
+from .filters import is_relevant
 from .greenhouse import fetch_board
 
 FIRM = "Jane Street"
@@ -13,10 +13,10 @@ BOARD_TOKEN = "janestreet"
 
 def main() -> None:
     jobs = fetch_board(FIRM, BOARD_TOKEN)
-    print(f"{FIRM}: {len(jobs)} postings")
-    for job in jobs[:5]:
-        print(f"- {job.title} | {job.location}")
-    print("...")
+    matches = [job for job in jobs if is_relevant(job)]
+    print(f"{FIRM}: {len(jobs)} postings, {len(matches)} Data Engineer roles in NYC")
+    for job in matches:
+        print(f"- {job.title} | {job.location} | {job.url}")
 
 
 if __name__ == "__main__":
